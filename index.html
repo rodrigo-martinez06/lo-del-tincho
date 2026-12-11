@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- HEAD: información para el navegador. No se ve en la página. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lo del Tincho · Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- "defer" = cargá el JS recién cuando el HTML terminó de leerse -->
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ============ CABECERA ============ -->
+  <header>
+    <img src="img/logo.png" alt="Lo del Tincho, comidas rápidas" width="96" height="96">
+    <h1>Lo del Tincho</h1>
+
+    <!-- NAV: los href con # saltan a la sección que tenga ese id -->
+    <nav>
+      <a href="#pedidos">Pedidos</a>
+      <a href="#menu">Menú</a>
+      <a href="#resumenes">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ 1) TOMA DE PEDIDOS ============ -->
+    <section id="pedidos">
+      <h2>Nuevo pedido</h2>
+
+      <div class="pedido-layout">
+
+        <!-- Izquierda: productos para tocar. Los va a generar JavaScript. -->
+        <div id="productos-disponibles">
+          <p>Acá van a aparecer los productos del menú.</p>
+        </div>
+
+        <!-- Derecha: el "ticket" del pedido en curso -->
+        <aside id="ticket">
+          <h3>Pedido actual</h3>
+          <ul id="lista-items">
+            <!-- JS agrega un <li> por cada producto elegido -->
+          </ul>
+          <p class="total">Total: $<span id="total">0</span></p>
+
+          <form id="form-pedido">
+            <label for="cliente">Cliente</label>
+            <input type="text" id="cliente" name="cliente" placeholder="Nombre (opcional)">
+
+            <label for="tipo">Tipo de pedido</label>
+            <select id="tipo" name="tipo">
+              <option value="mostrador">Mostrador</option>
+              <option value="retiro">Retiro</option>
+              <option value="delivery">Delivery</option>
+            </select>
+
+            <label for="pago">Medio de pago</label>
+            <select id="pago" name="pago">
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="mercadopago">Mercado Pago</option>
+              <option value="tarjeta">Tarjeta</option>
+            </select>
+
+            <label for="nota">Nota</label>
+            <textarea id="nota" name="nota" rows="2" placeholder="Ej: sin cebolla"></textarea>
+
+            <button type="submit">Confirmar pedido</button>
+          </form>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============ 2) MENÚ (alta, baja y modificación) ============ -->
+    <section id="menu">
+      <h2>Menú</h2>
+
+      <form id="form-producto">
+        <label for="prod-nombre">Nombre</label>
+        <input type="text" id="prod-nombre" name="nombre" required>
+
+        <label for="prod-precio">Precio</label>
+        <input type="number" id="prod-precio" name="precio" min="0" step="1" required>
+
+        <label for="prod-categoria">Categoría</label>
+        <input type="text" id="prod-categoria" name="categoria" list="categorias" required>
+        <!-- datalist: sugerencias, pero podés escribir una nueva -->
+        <datalist id="categorias">
+          <option value="Sándwiches">
+          <option value="Minutas">
+          <option value="Empanadas">
+          <option value="Bebidas">
+          <option value="Postres">
+        </datalist>
+
+        <label for="prod-activo">
+          <input type="checkbox" id="prod-activo" name="activo" checked>
+          Disponible hoy
+        </label>
+
+        <button type="submit">Guardar producto</button>
+      </form>
+
+      <table id="tabla-menu">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- JS agrega una fila <tr> por cada producto -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ 3) RESÚMENES ============ -->
+    <section id="resumenes">
+      <h2>Resúmenes</h2>
+
+      <form id="form-resumen">
+        <label for="res-tipo">Ver</label>
+        <select id="res-tipo" name="tipo">
+          <option value="dia">Un día</option>
+          <option value="finde">Fin de semana</option>
+          <option value="rango">Rango de fechas</option>
+        </select>
+
+        <label for="res-desde">Desde</label>
+        <input type="date" id="res-desde" name="desde">
+
+        <label for="res-hasta">Hasta</label>
+        <input type="date" id="res-hasta" name="hasta">
+
+        <button type="submit">Ver resumen</button>
+      </form>
+
+      <div id="resultado-resumen">
+        <p>Total vendido: $<span id="res-total">0</span></p>
+        <p>Cantidad de pedidos: <span id="res-cantidad">0</span></p>
+        <p>Ticket promedio: $<span id="res-promedio">0</span></p>
+
+        <h3>Productos más vendidos</h3>
+        <ol id="res-top"></ol>
+
+        <h3>Por medio de pago</h3>
+        <ul id="res-pagos"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Lo del Tincho · Comidas rápidas</p>
+  </footer>
+
+</body>
+</html>
