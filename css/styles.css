@@ -256,3 +256,37 @@ footer { padding: 1.5rem; text-align: center; font-weight: 700; color: var(--nar
   #resultado-resumen { grid-template-columns: 1fr; }
   header { flex-wrap: wrap; padding: 0.5rem 1rem; }
 }
+/* ---------- Hito 3: botones de la tabla y estados ---------- */
+#cancelar-edicion, .btn-tabla {
+  padding: 0.4rem 0.9rem;
+  font: 700 0.95rem var(--fuente-texto);
+  color: var(--negro);
+  background: var(--blanco);
+  border: 2px solid var(--negro);
+  border-radius: 10px;
+  cursor: pointer;
+}
+#cancelar-edicion { padding: 0.7rem; font-size: 1.05rem; }
+#cancelar-edicion:hover, .btn-tabla:hover { background: var(--celeste); }
+.btn-peligro:hover { background: #e5484d; color: var(--blanco); }
+.acciones { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.fila-inactiva { opacity: 0.55; }
+/* ---------- Hito 4: pedidos ---------- */
+#productos-disponibles h3 { font-size: 1.6rem; margin-bottom: 0.75rem; }
+#lista-items li { align-items: center; }
+#lista-items .ticket-vacio { color: #666; font-style: italic; border-bottom: none; }
+.item-nombre { flex: 1; font-weight: 700; }
+.item-controles { display: flex; align-items: center; gap: 0.4rem; font-weight: 700; }
+.btn-cant {
+  width: 2rem; height: 2rem;
+  font: 700 1.2rem/1 var(--fuente-texto);
+  background: var(--blanco);
+  border: 2px solid var(--negro);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.btn-cant:hover { background: var(--naranja); }
+.item-subtotal { min-width: 5.5rem; text-align: right; font-weight: 700; }
+#mensaje-pedido { margin: 1rem 0 0; font-weight: 700; }
+#mensaje-pedido.ok { color: #1b7f3b; }
+#mensaje-pedido.error { color: #c0262b; }

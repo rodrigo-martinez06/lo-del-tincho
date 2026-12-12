@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <!-- "defer" = cargá el JS recién cuando el HTML terminó de leerse -->
   <script src="js/main.js" defer></script>
+  <script src="js/pedidos.js" defer></script>   <!-- ← esta es la línea nueva -->
 </head>
 
 <body>
@@ -73,6 +74,7 @@
 
             <button type="submit">Confirmar pedido</button>
           </form>
+          <p id="mensaje-pedido" role="status"></p>
         </aside>
 
       </div>
@@ -104,8 +106,8 @@
           <input type="checkbox" id="prod-activo" name="activo" checked>
           Disponible hoy
         </label>
-
         <button type="submit">Guardar producto</button>
+        <button type="button" id="cancelar-edicion" hidden>Cancelar edición</button>
       </form>
 
       <table id="tabla-menu">
