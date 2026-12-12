@@ -21,6 +21,7 @@ function cargarPedidos() {
 
 function guardarPedidos() {
   localStorage.setItem(CLAVE_PEDIDOS, JSON.stringify(pedidos));
+  document.dispatchEvent(new Event("pedidos-cambiados"));
 }
 
 // ---------- 2) ELEMENTOS DE LA PÁGINA ----------

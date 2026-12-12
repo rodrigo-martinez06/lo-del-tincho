@@ -12,6 +12,7 @@
   <!-- "defer" = cargá el JS recién cuando el HTML terminó de leerse -->
   <script src="js/main.js" defer></script>
   <script src="js/pedidos.js" defer></script>   <!-- ← esta es la línea nueva -->
+  <script src="js/resumenes.js" defer></script>
 </head>
 
 <body>
@@ -147,6 +148,10 @@
         <button type="submit">Ver resumen</button>
       </form>
 
+        <h3 id="res-periodo"></h3>
+
+        <div id="resultado-resumen">
+
       <div id="resultado-resumen">
         <p>Total vendido: $<span id="res-total">0</span></p>
         <p>Cantidad de pedidos: <span id="res-cantidad">0</span></p>
@@ -157,7 +162,19 @@
 
         <h3>Por medio de pago</h3>
         <ul id="res-pagos"></ul>
+
+        <h3>Por día</h3>
+        <ul id="res-dias"></ul>
       </div>
+
+      <details>
+      <summary>Herramientas de prueba</summary>
+      <div class="acciones">
+       <button type="button" class="btn-tabla" id="btn-datos-prueba">Cargar datos de prueba</button>
+      <button type="button" class="btn-tabla btn-peligro" id="btn-borrar-prueba">Borrar datos de prueba</button>
+       </div>
+      </details>
+
     </section>
 
   </main>

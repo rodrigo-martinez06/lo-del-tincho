@@ -290,3 +290,17 @@ footer { padding: 1.5rem; text-align: center; font-weight: 700; color: var(--nar
 #mensaje-pedido { margin: 1rem 0 0; font-weight: 700; }
 #mensaje-pedido.ok { color: #1b7f3b; }
 #mensaje-pedido.error { color: #c0262b; }
+/* ---------- Hito 5: resúmenes ---------- */
+input:disabled { background: #e9eef0; color: #666; cursor: not-allowed; }
+#res-periodo { margin-bottom: 1rem; }
+#resultado-resumen > ol,
+#resultado-resumen > ul {
+  padding: 1rem 1rem 1rem 2.5rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+}
+#resultado-resumen li { padding: 0.2rem 0; }
+details { margin-top: 2.5rem; }
+summary { cursor: pointer; font-weight: 700; }
+details .acciones { margin-top: 1rem; }
