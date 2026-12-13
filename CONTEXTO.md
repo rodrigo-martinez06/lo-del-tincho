@@ -46,3 +46,5 @@ index.html · css/styles.css · js/main.js · img/logo.png
 - [ ] Hito 4: JS de pedidos
 - [ ] Hito 5: resúmenes
 - [ ] Hito 6: backup, CSV y publicación
+
+direccion: https://rodrigo-martinez06.github.io/lo-del-tincho/
