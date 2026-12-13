@@ -309,3 +309,50 @@ details .acciones { margin-top: 1rem; }
 #datos .btn-tabla { padding: 0.7rem 1.2rem; font-size: 1.05rem; }
 #estado-backup { font-weight: 700; }
 #estado-backup.alerta { color: #c0262b; }
+/* ---------- Pendientes ---------- */
+#lista-pendientes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+.sin-pendientes { grid-column: 1 / -1; font-weight: 700; }
+.tarjeta-pendiente {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 5px 0 var(--negro);
+}
+.tarjeta-pendiente.demorado { background: #fff1f0; border-color: #c0262b; box-shadow: 0 5px 0 #c0262b; }
+.pend-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.pend-numero { font: 400 1.9rem var(--fuente-titulo); }
+.pend-tiempo { font-weight: 700; }
+.pend-etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.etiqueta {
+  padding: 0.1rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--celeste);
+  border: 2px solid var(--negro);
+  border-radius: 999px;
+}
+.pend-cliente, .pend-nota, .pend-total { margin: 0; }
+.pend-items { margin: 0; padding-left: 1.2rem; font-size: 1.15rem; font-weight: 700; }
+.pend-nota { padding: 0.4rem 0.6rem; font-weight: 700; background: var(--naranja); border-radius: 8px; }
+.pend-total { font: 400 1.6rem var(--fuente-titulo); text-transform: uppercase; }
+.btn-entregar {
+  width: 100%;
+  padding: 0.8rem;
+  font: 400 1.3rem var(--fuente-titulo);
+  text-transform: uppercase;
+  background: var(--naranja);
+  border: var(--borde);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 var(--negro);
+}
+.btn-entregar:hover { background: var(--celeste); }
+.btn-entregar:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--negro); }

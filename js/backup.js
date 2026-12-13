@@ -50,11 +50,12 @@ function mostrarEstadoBackup() {
 // ---------- 2) BACKUP (JSON) ----------
 function descargarBackup() {
   const paquete = {
-    version: 1,
+    version: 2,
     exportado: new Date().toISOString(),
     productos: productos,
-    pedidos: pedidos
-  };
+    pedidos: pedidos,
+    pendientes: pendientes
+};
   descargarArchivo(
     "backup-tincho-" + diaLocal(new Date()) + ".json",
     JSON.stringify(paquete, null, 2),   // null, 2 = con sangría, legible
@@ -81,15 +82,18 @@ function restaurarBackup(archivo) {
       return;
     }
 
-    const aviso = "El backup tiene " + datos.productos.length + " productos y " + datos.pedidos.length +
-      " pedidos.\n\nEsto REEMPLAZA todo lo que hay ahora en este navegador. ¿Seguir?";
+    const cantidadPendientes = Array.isArray(datos.pendientes) ? datos.pendientes.length : 0;
+    const aviso = "El backup tiene " + datos.productos.length + " productos, " + datos.pedidos.length +
+      " pedidos entregados y " + cantidadPendientes + " pendientes.\n\nEsto REEMPLAZA todo lo que hay ahora en este navegador. ¿Seguir?";
     if (!confirm(aviso)) return;
 
     productos = datos.productos;
     pedidos = datos.pedidos;
+    pendientes = Array.isArray(datos.pendientes) ? datos.pendientes : [];   // los backups viejos no traen pendientes
     carrito = [];
-    guardarProductos();     // guarda y avisa a los demás módulos
+    guardarProductos();
     guardarPedidos();
+    guardarPendientes();
     salirDeModoEdicion();
     dibujarTabla();
     dibujarTicket();
@@ -120,12 +124,14 @@ function exportarCSV(lista, nombreArchivo) {
 
   const filas = [["Fecha", "Hora", "N°", "Cliente", "Tipo", "Pago", "Detalle", "Total", "Nota"]];
 
-  const ordenados = [...lista].sort(function (a, b) { return a.fechaHora.localeCompare(b.fechaHora); });
-  for (const p of ordenados) {
-    const detalle = p.items.map(function (i) { return i.cantidad + "x " + i.nombre; }).join(" + ");
-    const hora = new Date(p.fechaHora).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
-   filas.push([fechaDDMMAAAA(p.dia), hora, p.numero, p.cliente, p.tipo, (NOMBRE_PAGO[p.pago] || p.pago), detalle, p.total, p.nota]);
-  }
+    const ordenados = [...lista].sort(function (a, b) {
+        return (a.entregadoEn || a.fechaHora).localeCompare(b.entregadoEn || b.fechaHora);
+    });
+    for (const p of ordenados) {
+        const detalle = p.items.map(function (i) { return i.cantidad + "x " + i.nombre; }).join(" + ");
+        const hora = new Date(p.entregadoEn || p.fechaHora).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+        filas.push([fechaDDMMAAAA(p.dia), hora, p.numero, p.cliente, p.tipo, p.pago, detalle, p.total, p.nota]);
+    }
 
   const texto = filas.map(function (fila) { return fila.map(celdaCSV).join(";"); }).join("\r\n");
   descargarArchivo(nombreArchivo, "\uFEFF" + texto, "text/csv;charset=utf-8");

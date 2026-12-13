@@ -13,6 +13,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/pedidos.js" defer></script>   <!-- ← esta es la línea nueva -->
   <script src="js/resumenes.js" defer></script>
+  <script src="js/pendientes.js" defer></script>
   <script src="js/backup.js" defer></script>
 </head>
 
@@ -26,6 +27,7 @@
     <!-- NAV: los href con # saltan a la sección que tenga ese id -->
     <nav>
       <a href="#pedidos">Pedidos</a>
+      <a href="#pendientes" id="nav-pendientes">Pendientes</a>
       <a href="#menu">Menú</a>
       <a href="#resumenes">Resúmenes</a>
       <a href="#datos">Datos</a>
@@ -79,6 +81,10 @@
         </aside>
 
       </div>
+    </section>
+    <section id="pendientes">
+      <h2>Pedidos pendientes</h2>
+      <div id="lista-pendientes"></div>
     </section>
 
     <!-- ============ 2) MENÚ (alta, baja y modificación) ============ -->

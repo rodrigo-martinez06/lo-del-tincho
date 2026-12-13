@@ -1,20 +1,23 @@
 // =========================================================
-// LO DEL TINCHO · Hito 4: módulo PEDIDOS
+// LO DEL TINCHO · Módulo PEDIDOS (versión con pendientes)
 // Usa el array `productos` que está definido en main.js
 // =========================================================
 
 // ---------- 1) DATOS ----------
-const CLAVE_PEDIDOS = "tincho_pedidos";
+const CLAVE_PEDIDOS = "tincho_pedidos";       // pedidos ENTREGADOS (son las ventas)
+const CLAVE_PENDIENTES = "tincho_pendientes"; // pedidos tomados que todavía no se entregaron
 
-let pedidos = cargarPedidos();   // todos los pedidos confirmados (se guardan)
-let carrito = [];                // el pedido en curso: [{productoId, nombre, precio, cantidad}] (no se guarda)
+let pedidos = cargarLista(CLAVE_PEDIDOS);
+let pendientes = cargarLista(CLAVE_PENDIENTES);
+let carrito = [];   // el pedido que se está armando ahora: [{productoId, nombre, precio, cantidad}]
 
-function cargarPedidos() {
+// Una sola función sirve para leer cualquier lista guardada
+function cargarLista(clave) {
   try {
-    const texto = localStorage.getItem(CLAVE_PEDIDOS);
+    const texto = localStorage.getItem(clave);
     return texto ? JSON.parse(texto) : [];
   } catch (error) {
-    console.error("No se pudieron leer los pedidos guardados:", error);
+    console.error("No se pudo leer '" + clave + "':", error);
     return [];
   }
 }
@@ -22,6 +25,11 @@ function cargarPedidos() {
 function guardarPedidos() {
   localStorage.setItem(CLAVE_PEDIDOS, JSON.stringify(pedidos));
   document.dispatchEvent(new Event("pedidos-cambiados"));
+}
+
+function guardarPendientes() {
+  localStorage.setItem(CLAVE_PENDIENTES, JSON.stringify(pendientes));
+  document.dispatchEvent(new Event("pendientes-cambiados"));
 }
 
 // ---------- 2) ELEMENTOS DE LA PÁGINA ----------
@@ -36,12 +44,11 @@ function formatoPesos(numero) {
   return "$" + numero.toLocaleString("es-AR");
 }
 
-// Devuelve la fecha LOCAL como "2026-12-12".
-// OJO: new Date().toISOString() da la fecha en horario UTC (Greenwich). En Argentina
-// (UTC-3), un pedido a las 22:00 ya figuraría como "mañana". Por eso armamos el día a mano.
+// Devuelve la fecha LOCAL como "2026-12-12" (toISOString daría la fecha en UTC, que en
+// Argentina cambia de día a las 21:00).
 function diaLocal(fecha) {
   const anio = fecha.getFullYear();
-  const mes = String(fecha.getMonth() + 1).padStart(2, "0");   // los meses van de 0 a 11
+  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
   const dia = String(fecha.getDate()).padStart(2, "0");
   return anio + "-" + mes + "-" + dia;
 }
@@ -66,7 +73,6 @@ function dibujarProductosDisponibles() {
     return;
   }
 
-  // Agrupar por categoría: { "Sándwiches": [..], "Bebidas": [..] }
   const porCategoria = {};
   for (const p of activos) {
     if (!porCategoria[p.categoria]) porCategoria[p.categoria] = [];
@@ -108,7 +114,6 @@ function agregarAlCarrito(producto) {
   if (existente) {
     existente.cantidad++;
   } else {
-    // Copiamos nombre y precio AHORA: si mañana cambia el precio, este pedido no se altera
     carrito.push({
       productoId: producto.id,
       nombre: producto.nombre,
@@ -135,7 +140,7 @@ function crearBotonCantidad(texto, etiqueta, alHacerClic) {
   boton.type = "button";
   boton.className = "btn-cant";
   boton.textContent = texto;
-  boton.setAttribute("aria-label", etiqueta);   // para lectores de pantalla
+  boton.setAttribute("aria-label", etiqueta);
   boton.addEventListener("click", alHacerClic);
   return boton;
 }
@@ -184,7 +189,7 @@ function mostrarMensaje(texto, esError) {
   mensajePedido.className = esError ? "error" : "ok";
 }
 
-// ---------- 6) CONFIRMAR EL PEDIDO ----------
+// ---------- 6) CONFIRMAR EL PEDIDO (ahora va a PENDIENTES) ----------
 formPedido.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
@@ -195,34 +200,42 @@ formPedido.addEventListener("submit", function (evento) {
 
   const ahora = new Date();
   const hoy = diaLocal(ahora);
-  const pedidosDeHoy = pedidos.filter(function (p) { return p.dia === hoy; });
+
+  // Número del pedido = el más alto del día + 1, mirando pendientes Y entregados.
+  // (Con "cantidad + 1" se podían repetir números al cancelar un pedido.)
+  // Los pedidos viejos no tienen diaToma, por eso usamos (diaToma || dia).
+  const numerosDeHoy = pendientes
+    .filter(function (p) { return p.diaToma === hoy; })
+    .concat(pedidos.filter(function (p) { return (p.diaToma || p.dia) === hoy; }))
+    .map(function (p) { return p.numero; });
+  const numero = Math.max(0, ...numerosDeHoy) + 1;
 
   const pedido = {
     id: Date.now(),
-    numero: pedidosDeHoy.length + 1,              // n° de pedido dentro del día
-    fechaHora: ahora.toISOString(),               // momento exacto
-    dia: hoy,                                     // "2026-12-12": facilita los resúmenes
-    cliente: formPedido.elements.cliente.value.trim(),   // se accede por el atributo name del campo
+    numero: numero,
+    fechaHora: ahora.toISOString(),     // cuándo se TOMÓ el pedido
+    diaToma: hoy,
+    cliente: formPedido.elements.cliente.value.trim(),
     tipo: formPedido.elements.tipo.value,
     pago: formPedido.elements.pago.value,
     nota: formPedido.elements.nota.value.trim(),
-    items: carrito.map(function (i) { return { ...i }; }),   // copia de cada ítem
+    items: carrito.map(function (i) { return { ...i }; }),
     total: calcularTotal(carrito)
+    // "dia" y "entregadoEn" se agregan recién al marcarlo como entregado (pendientes.js)
   };
 
-  pedidos.push(pedido);
-  guardarPedidos();
+  pendientes.push(pedido);
+  guardarPendientes();
 
   carrito = [];
   formPedido.reset();
   dibujarTicket();
-  mostrarMensaje("Pedido n° " + pedido.numero + " guardado ✔ (" + formatoPesos(pedido.total) + ")", false);
+  mostrarMensaje("Pedido n° " + pedido.numero + " enviado a Pendientes ✔ (" + formatoPesos(pedido.total) + ")", false);
 });
 
 // ---------- 7) ARRANQUE ----------
-// main.js avisa con el evento "menu-cambiado" cada vez que el menú se modifica
 document.addEventListener("menu-cambiado", dibujarProductosDisponibles);
 
 dibujarProductosDisponibles();
 dibujarTicket();
-console.log("Lo del Tincho: " + pedidos.length + " pedidos guardados ✔");
+console.log("Lo del Tincho: " + pedidos.length + " entregados, " + pendientes.length + " pendientes ✔");
