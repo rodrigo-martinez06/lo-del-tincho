@@ -304,3 +304,8 @@ input:disabled { background: #e9eef0; color: #666; cursor: not-allowed; }
 details { margin-top: 2.5rem; }
 summary { cursor: pointer; font-weight: 700; }
 details .acciones { margin-top: 1rem; }
+/* ---------- Hito 6: datos ---------- */
+#datos h3 { font-size: 1.4rem; margin: 1.5rem 0 0.75rem; }
+#datos .btn-tabla { padding: 0.7rem 1.2rem; font-size: 1.05rem; }
+#estado-backup { font-weight: 700; }
+#estado-backup.alerta { color: #c0262b; }

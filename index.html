@@ -13,6 +13,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/pedidos.js" defer></script>   <!-- ← esta es la línea nueva -->
   <script src="js/resumenes.js" defer></script>
+  <script src="js/backup.js" defer></script>
 </head>
 
 <body>
@@ -27,6 +28,7 @@
       <a href="#pedidos">Pedidos</a>
       <a href="#menu">Menú</a>
       <a href="#resumenes">Resúmenes</a>
+      <a href="#datos">Datos</a>
     </nav>
   </header>
 
@@ -66,8 +68,6 @@
             <select id="pago" name="pago">
               <option value="efectivo">Efectivo</option>
               <option value="transferencia">Transferencia</option>
-              <option value="mercadopago">Mercado Pago</option>
-              <option value="tarjeta">Tarjeta</option>
             </select>
 
             <label for="nota">Nota</label>
@@ -175,6 +175,23 @@
        </div>
       </details>
 
+    </section>
+    <section id="datos">
+      <h2>Datos</h2>
+      <p id="estado-backup"></p>
+
+      <h3>Copia de seguridad</h3>
+      <div class="acciones">
+        <button type="button" class="btn-tabla" id="btn-exportar-backup">Descargar backup</button>
+        <button type="button" class="btn-tabla" id="btn-importar-backup">Restaurar backup</button>
+        <input type="file" id="archivo-backup" accept=".json" hidden>
+      </div>
+
+      <h3>Exportar a Excel (CSV)</h3>
+      <div class="acciones">
+        <button type="button" class="btn-tabla" id="btn-csv-periodo">Pedidos del período del resumen</button>
+        <button type="button" class="btn-tabla" id="btn-csv-todos">Todos los pedidos</button>
+      </div>
     </section>
 
   </main>
