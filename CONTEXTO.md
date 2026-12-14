@@ -38,13 +38,5 @@ Pedido:   { id, fechaHora, tipo, pago, cliente, nota, total,
 ## Estructura
 index.html · css/styles.css · js/main.js · img/logo.png
 
-## Estado
-- [x] Hito 0: entorno
-- [x] Hito 1: esqueleto HTML
-- [ ] Hito 2: estilos
-- [ ] Hito 3: JS del menú
-- [ ] Hito 4: JS de pedidos
-- [ ] Hito 5: resúmenes
-- [ ] Hito 6: backup, CSV y publicación
 
 direccion: https://rodrigo-martinez06.github.io/lo-del-tincho/
